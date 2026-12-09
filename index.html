@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="description" content="AGNITRA — an 11-layer predictive electrical-safety digital-twin research simulation." />
+    <title>AGNITRA — 11-Layer Predictive Electrical Safety Digital Twin</title>
+  </head>
+  <body class="simple-view">
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="AGNITRA home">
+          <span class="brand-mark" aria-hidden="true">♨</span>
+          <span><strong>AGNITRA</strong><small>Predictive Electrical Safety System</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#home">⌂ <span>Home</span></a>
+          <a class="nav-link" href="#simulation-view">◈ <span>Simulation</span></a>
+          <a class="nav-link" href="#research">▤ <span>Research</span></a>
+          <a class="nav-link" href="#data-analysis">⌁ <span>Data Analysis</span></a>
+          <a class="nav-link" href="#hardware">▣ <span>Hardware</span></a>
+          <a class="nav-link" href="#about">⚙ <span>About</span></a>
+        </nav>
+        <div class="offline-pill"><span></span> Local simulation</div>
+        <button id="simple-view-toggle" class="mode-button simple-view-toggle" type="button" aria-pressed="true">Show full site</button>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <div class="project-kicker"><span>11-LAYER PREDICTIVE ELECTRICAL SAFETY DIGITAL TWIN</span><b>NCSC · 2026–27</b></div>
+            <h1>Explore · Experiment · <em>Enhance · Evolve</em></h1>
+            <p>Interactive software model for household electrical-safety awareness research.</p>
+          </div>
+          <div class="mode-row" role="group" aria-label="Project mode">
+            <button class="mode-button active" data-mode="project">Project Only</button>
+            <button class="mode-button" data-mode="house">House + Internal Working</button>
+            <span class="safety-chip">SOFTWARE SIMULATION <i>•</i> PROPOSED HARDWARE ONLY</span>
+          </div>
+        </section>
+
+        <section class="simulation-layout" id="simulation-view" aria-label="Interactive 3D simulation">
+          <div class="scene-stage card">
+            <div class="scene-host" id="scene-host" role="img" aria-label="Interactive conceptual 3D project model">
+              <div id="scene" aria-hidden="true"></div>
+            </div>
+            <div class="stage-vignette" aria-hidden="true"></div>
+            <div class="scene-title"><b id="scene-title">AGNITRA / PROJECT VIEW</b><span id="scene-subtitle">11-layer conceptual digital twin</span></div>
+
+            <div class="floating-panel view-panel">
+              <div class="panel-title">◈ &nbsp;Camera view</div>
+              <div class="button-stack">
+                <button class="control-toggle active" data-camera="orbit">⬡ &nbsp;Orbit view</button>
+                <button class="control-toggle" data-camera="first" disabled>♟ &nbsp;First person</button>
+              </div>
+              <div class="panel-title panel-spaced" data-house-control hidden>⚒ &nbsp;View options</div>
+              <label class="check-row" data-house-control hidden><input id="opt-walls" type="checkbox" checked /> <span>Walls visible</span></label>
+              <label class="check-row" data-house-control hidden><input id="opt-roof" type="checkbox" checked /> <span>Roof visible</span></label>
+              <label class="check-row" data-house-control hidden><input id="opt-transparent" type="checkbox" /> <span>Transparent walls</span></label>
+              <label class="check-row" data-house-control hidden><input id="opt-cutaway" type="checkbox" /> <span>Cutaway view</span></label>
+              <button id="exterior-view" class="mini-button" data-house-control hidden>Full exterior</button>
+              <button id="interior-view" class="mini-button" data-house-control hidden>Interior cutaway</button>
+              <div id="first-person-hint" class="hint-text" hidden>Click the 3D view, then use W A S D. Press Esc to exit.</div>
+            </div>
+
+            <div class="floating-panel room-panel" id="room-panel" hidden>
+              <div class="panel-title">⌖ &nbsp;Explore rooms</div>
+              <div class="room-buttons">
+                <button class="room-button active" data-room="overview">All rooms</button>
+                <button class="room-button" data-room="living">Living</button>
+                <button class="room-button" data-room="bedroom">Bedroom</button>
+                <button class="room-button" data-room="kitchen">Kitchen</button>
+                <button class="room-button" data-room="bathroom">Bathroom</button>
+                <button class="room-button" data-room="entry">Entrance</button>
+              </div>
+            </div>
+
+            <div class="scene-footer-label"><span class="live-dot"></span><span id="scene-caption">Project view · conceptual software model. No house or internal wiring shown.</span></div>
+            <div class="scene-badges"><b>LOW-SPEC MODE</b><b>WEBGL</b><b>CONCEPT ONLY</b></div>
+          </div>
+          <aside class="reading-rail" aria-label="Live readings and safety status">
+            <div class="floating-panel live-panel">
+              <div class="panel-heading"><b>Live readings</b><small>VIRTUAL</small></div>
+              <div class="reading-row"><span class="read-icon yellow">ϟ</span><span>Virtual load</span><strong id="current">2.1 <small>A</small></strong></div>
+              <div class="reading-row"><span class="read-icon red">♨</span><span>Switchboard joint temperature</span><strong id="temperature">31.2 <small>°C</small></strong></div>
+              <div class="reading-row"><span class="read-icon red">≈</span><span>Expected switchboard temperature</span><strong id="expected-temperature">31.2 <small>°C</small></strong></div>
+              <div class="reading-row"><span class="read-icon cyan">♧</span><span>Room ambient</span><strong id="ambient">29.5 <small>°C</small></strong></div>
+              <div class="reading-row"><span class="read-icon blue">◌</span><span>Humidity context</span><strong id="humidity-value">48 <small>%</small></strong></div>
+              <div class="reading-row"><span class="read-icon white">⌁</span><span>Voltage context*</span><strong id="voltage">229.4 <small>V</small></strong></div>
+            </div>
+            <div class="floating-panel safety-panel">
+              <div class="panel-heading"><b>Safety status</b><small>MODEL ONLY</small></div>
+              <div class="status-row"><span id="status-icon">✓</span><div><strong id="risk-pill">Normal</strong><small id="risk-label">Residual Z-score · simulation only</small></div></div>
+              <p id="alert-text">Software scenario is within its baseline training pattern.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="sim-control card" aria-label="Six-hour simulation controls">
+          <div class="control-heading"><span class="clock-icon">◷</span><div><b>Time-lapse control</b><strong id="sim-time">00:00:00 <i>/ 06:00:00</i></strong></div></div>
+          <div class="control-actions">
+            <label class="select-wrap"><span>Speed</span><select id="speed" aria-label="Simulation speed"><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option></select></label>
+            <button id="back" class="icon-button" aria-label="Step back 15 minutes">◀◀</button>
+            <button id="play" class="play-button">▶ Start</button>
+            <button id="step" class="icon-button" aria-label="Advance by 15 minutes">▶▶</button>
+            <button id="reset" class="icon-button" aria-label="Reset simulation">↺</button>
+          </div>
+          <div class="timeline-wrap"><input id="timeline" type="range" min="0" max="360" value="0" aria-label="Simulated time in minutes" /><div class="timeline-scale"><span>0h</span><span>1h</span><span>2h</span><span>3h</span><span>4h</span><span>5h</span><span>6h</span></div></div>
+          <label class="select-wrap scenario-select"><span>Simulation scenario</span><select id="scenario" aria-label="Choose a simulation scenario"><option value="healthy">Healthy operation · no fault</option><option value="load">Temporary load variation</option><option value="ambient">Ambient temperature variation</option><option value="anomaly" selected>Switchboard fault response · main scenario</option></select><small id="scenario-copy">Normal until T+02:00. A virtual switchboard fault starts an immediate warning; if residual Z &gt; 3 persists 7 virtual minutes, alert at T+02:07. Software-only demonstration.</small></label>
+          <div class="simulation-quick-actions" role="group" aria-label="Quick simulation actions">
+            <button id="fault-demo" class="play-button" type="button">▶ Run fault demo</button>
+            <button id="buzzer-toggle" class="device-view" type="button" aria-pressed="false">Enable buzzer sound</button>
+            <span id="buzzer-status" aria-live="polite">Muted by default · the fault demo enables sound</span>
+          </div>
+          <p class="timeline-note">Accelerated virtual time · at 1×, the six-hour model window runs in about 72 seconds.</p>
+        </section>
+
+        <section class="project-intro card section-block" id="project-overview">
+          <div class="section-heading"><div><p class="eyebrow">The project</p><h2>AGNITRA · a virtual household safety research model</h2></div><span class="research-status">PROPOSED DIGITAL TWIN</span></div>
+          <div class="intro-grid">
+            <article><span class="number-icon">01</span><h3>The problem</h3><p>Household electrical hazards can be hard to recognize before an incident. AGNITRA explores how changing virtual load, surface-temperature trends and room context could be presented for awareness and research.</p></article>
+            <article><span class="number-icon">02</span><h3>Proposed technology</h3><p>A conceptual sensing and alert system is represented as an 11-layer software model. The rendered device, sensors, relay, alerts and readings are proposed only and have not been built or validated.</p></article>
+            <article><span class="number-icon">03</span><h3>Safe boundary</h3><p>This is not an electrical protection product, measurement instrument or installation guide. It contains no usable electrical wiring diagram, no device test claim and no advice to inspect or modify live equipment.</p></article>
+          </div>
+          <div class="architecture-header"><div><p class="eyebrow">System architecture</p><h3>Eleven proposed software layers</h3></div><p>Each layer is a conceptual stage. No physical sensor network or validated predictive algorithm is claimed.</p></div>
+          <div class="architecture-grid" id="architecture-grid"></div>
+        </section>
+
+        <section class="data-section card section-block" id="data-analysis">
+          <div class="section-heading"><div><p class="eyebrow">Data analysis</p><h2>Synchronized scenario trends</h2><p class="section-subtitle">All plots use the same virtual time and scenario as the dashboard and OLED.</p></div><span class="virtual-stamp">SOFTWARE GENERATED</span></div>
+          <div class="data-layout">
+            <div class="graph-grid">
+              <article class="graph-panel"><div class="graph-heading"><b>Current vs MCB comparison</b><span>A</span></div><svg id="graph-current" viewBox="0 0 360 126" preserveAspectRatio="none" role="img" aria-label="Virtual current compared with a 16 amp MCB reference"></svg><div class="graph-legend"><i class="legend-blue"></i>Simulated current <i class="legend-dash"></i>16 A comparison*</div></article>
+              <article class="graph-panel"><div class="graph-heading"><b>Actual vs expected joint temperature</b><span>°C</span></div><svg id="graph-temperature" viewBox="0 0 360 126" preserveAspectRatio="none" role="img" aria-label="Virtual actual and expected temperature with a 65 degree project comparison threshold"></svg><div class="graph-legend"><i class="legend-orange"></i>Virtual actual <i class="legend-cyan"></i>Expected · model <i class="legend-red"></i>65°C project guide*</div></article>
+              <article class="graph-panel"><div class="graph-heading"><b>Rolling residual Z-score · primary alert</b><span>unitless</span></div><svg id="graph-zscore" viewBox="0 0 360 126" preserveAspectRatio="none" role="img" aria-label="Rolling software Z-score compared with the primary alert threshold of 3"></svg><div class="graph-legend"><i class="legend-purple"></i>Software Z-score <i class="legend-dash"></i>Z = 3 for 7 min*</div></article>
+              <article class="graph-panel"><div class="graph-heading"><b>Simulation event timeline</b><span>six hours</span></div><svg id="graph-risk" viewBox="0 0 360 126" preserveAspectRatio="none" role="img" aria-label="Scenario events over the six-hour software timeline"></svg><div class="graph-legend"><i class="legend-green"></i>Start / recovery <i class="legend-orange"></i>Scenario <i class="legend-red"></i>Software markers</div></article>
+            </div>
+            <aside class="event-card"><div class="graph-heading"><b>Scenario event timeline</b><small id="graph-time">T+00:00</small></div><div class="event-list" id="event-list"></div><p class="tiny-disclaimer">*Reference lines and model thresholds are illustrative UI values, not validated safety limits.</p></aside>
+          </div>
+          <div class="metric-strip">
+            <div><span>Primary residual Z-score</span><strong id="voltage-analysis">0.0 · z</strong></div>
+            <div><span>Temperature residual</span><strong id="leakage">0.0 °C</strong></div>
+            <div><span>Secondary illustrative score</span><strong id="risk-score">00 /100</strong></div>
+            <div><span>Simulation outcome · virtual only</span><strong id="result-outcome">Simulation not yet advanced</strong></div>
+          </div>
+        </section>
+
+        <section class="hardware-section card section-block" id="hardware">
+          <div class="section-heading"><div><p class="eyebrow">Proposed hardware model</p><h2>Compact device beside a switchboard</h2><p class="section-subtitle">The current and joint-temperature sensor concepts sit on a separate switchboard panel; the AGNITRA enclosure stays compact and nearby.</p></div><span class="proposed-stamp">PROPOSED · NOT BUILT</span></div>
+          <div class="hardware-grid">
+            <div class="device-card">
+              <div class="device-actions">
+                <button class="device-view active" data-device-view="closed" aria-pressed="true">Closed</button>
+                <button class="device-view" data-device-view="open" aria-pressed="false">Open enclosure</button>
+                <button class="device-view" data-device-view="exploded" aria-pressed="false">Exploded view</button>
+                <button class="device-view" data-device-view="transparent" aria-pressed="false">Transparent inspection</button>
+                <button id="show-installation" class="device-view" type="button">View wall installation</button>
+                <button id="show-device-3d" class="device-view accent">View in 3D stage ↑</button>
+              </div>
+              <div class="device-body"><div class="device-icon" aria-hidden="true">◈</div><div class="device-copy"><b>Small enclosure · sensors on the adjacent panel</b><p>View the installation beside a conceptual switchboard, or inspect the enclosure modules. Readings and indicators follow one shared simulation state.</p>
+                <div class="oled-preview" id="oled-preview" aria-label="Live simulated OLED values">
+                  <b>AGNITRA / VIRTUAL · SOFTWARE MODEL</b>
+                  <span><strong id="oled-current">0.0 A</strong><strong id="oled-temp">0.0°C</strong></span>
+                  <span><strong id="oled-expected">EXPECTED 0.0°C</strong><strong id="oled-ambient">AMBIENT 0.0°C</strong></span>
+                  <span><strong id="oled-z">Z 0.0</strong><strong id="oled-status">NORMAL</strong></span>
+                  <small>Actual joint temperature · expected temperature · ambient · residual Z-score · status</small>
+                </div>
+              </div></div>
+            </div>
+            <div class="component-panel">
+              <label class="sensor-config" for="sensor-type"><span>Switchboard current-sensor concept</span>
+                <select id="sensor-type"><option value="ct">Clamp-on CT concept</option><option value="acs712">ACS712 board concept</option></select>
+              </label>
+              <div class="component-grid" aria-label="Select a device or switchboard component">
+                <button class="component-item" type="button" data-component-id="switchboard" aria-pressed="false"><b>Concept switchboard</b><span>Separate panel beside the AGNITRA enclosure</span></button>
+                <button class="component-item" type="button" data-component-id="esp32" aria-pressed="false"><b>ESP32</b><span>Development board · Wi-Fi / BLE concept</span></button>
+                <button class="component-item" type="button" data-component-id="current-sensor" aria-pressed="false"><b id="current-sensor-name">Clamp-on CT</b><span>Sensor concept located on the switchboard panel</span></button>
+                <button class="component-item" type="button" data-component-id="ds18b20" aria-pressed="false"><b>DS18B20</b><span>Joint-temperature concept on the switchboard panel</span></button>
+                <button class="component-item" type="button" data-component-id="dht22" aria-pressed="false"><b>DHT22</b><span>Ambient temperature / humidity concept</span></button>
+                <button class="component-item" type="button" data-component-id="relay" aria-pressed="false"><b>5V relay</b><span>Visual-only module; no switching</span></button>
+                <button class="component-item" type="button" data-component-id="buzzer" aria-pressed="false"><b>Piezo buzzer</b><span>Fault demo enables warning and alert beeps</span></button>
+                <button class="component-item" type="button" data-component-id="leds" aria-pressed="false"><b>Green / yellow / red LEDs</b><span>Follow shared simulation alert state</span></button>
+                <button class="component-item" type="button" data-component-id="oled" aria-pressed="false"><b>0.96-inch OLED</b><span>Mirrors shared virtual readings</span></button>
+                <button class="component-item" type="button" data-component-id="power" aria-pressed="false"><b>5V USB adapter</b><span>Concept power module; no mains pins</span></button>
+                <button class="component-item" type="button" data-component-id="base" aria-pressed="false"><b>Enclosure base</b><span>Mounting bosses, floor and side walls</span></button>
+                <button class="component-item" type="button" data-component-id="lid" aria-pressed="false"><b>Removable clear lid</b><span>Separate inspection cover with fixings</span></button>
+              </div>
+              <aside class="component-inspector" aria-live="polite" aria-atomic="true">
+                <span>SELECTED COMPONENT</span><b id="component-info-title">ESP32 development board</b>
+                <p id="component-info-copy">Independent controller-board mesh with processor, antenna region, USB shell and pin details. Concept geometry only.</p>
+              </aside>
+              <div class="sensor-note"><b>Concept models · no live wiring shown</b><p id="sensor-note-copy">Sensor shapes are shown on the switchboard panel, outside the AGNITRA enclosure. Dashed paths are virtual data flow only; no live conductor, physical connection or real sensor reading is represented.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="research-section card section-block" id="research">
+          <div class="section-heading"><div><p class="eyebrow">Research & evidence</p><h2>Methodology, survey plan & source evidence</h2></div><span class="research-status">NO PARTICIPANT DATA CLAIMED</span></div>
+          <div class="research-grid">
+            <article class="research-card"><span class="card-index">01 · Method</span><h3>Scenario-based evaluation</h3><p>The current build uses deterministic, synthetic scenarios over a six-hour virtual timeline. The same model state updates the status cards, four plots, event list, and device OLED preview. No household field test has been performed.</p><ul><li>Compare baseline and changing virtual patterns.</li><li>Record model time, selected scenario and score.</li><li>Future work: validate with an approved research protocol and qualified lab testing.</li></ul></article>
+            <article class="research-card"><span class="card-index">02 · Proposed survey</span><h3>Household awareness questionnaire</h3><p>Draft prompts for a future, consent-based survey:</p><ol><li>Have you noticed an unusually warm plug or electrical smell?</li><li>Would you know whom to contact about a household electrical concern?</li><li>Have you received household electrical-safety guidance?</li></ol><strong class="no-data">Not conducted · N = 0 · no responses collected</strong></article>
+            <article class="research-card"><span class="card-index">03 · Official evidence</span><h3>Indian electrical-accident statistics</h3><p>The CEA publishes annual electrical-accident statistics, including state-wise tables. The data cover multiple installation categories and should not be misrepresented as household-only counts.</p><a href="https://cea.nic.in/cei-electrical-accident-statistics/?lang=en" target="_blank" rel="noopener noreferrer">Open CEA statistics source ↗</a><small>Use the original report to check definitions, year and category before citing any figure.</small></article>
+            <article class="research-card"><span class="card-index">04 · News incidents</span><h3>Reported electrical-fire cases</h3><p><b>Gurugram · Oct 2024:</b> a news report attributes a fatal residential fire to a police-reported short circuit. <b>Noida · Jun 2025:</b> a home fire was reported after an AC short circuit; no injuries were reported. News cases provide context only, not household prevalence or model validation.</p><a href="https://www.hindustantimes.com/cities/gurugram-news/4-charred-to-death-after-house-caught-fire-in-gurugram-police-101729932650579.html" target="_blank" rel="noopener noreferrer">Hindustan Times · Gurugram case ↗</a><a href="https://www.hindustantimes.com/cities/noida-news/fire-erupts-at-noida-house-after-ac-short-circuit-none-hurt-101750271742234.html" target="_blank" rel="noopener noreferrer">Hindustan Times · Noida case ↗</a></article>
+            <article class="research-card"><span class="card-index">05 · Context</span><h3>Home safety & appliance standards</h3><p>WHO describes unsafe electrical installations among factors that can increase burn risk. BIS lists standards and certification information for appliances; this concept performs no compliance assessment.</p><a href="https://www.who.int/news-room/fact-sheets/detail/burns/" target="_blank" rel="noopener noreferrer">WHO burns fact sheet ↗</a><a href="https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-i-mark-scheme/?lang=en" target="_blank" rel="noopener noreferrer">BIS product-certification context ↗</a></article>
+          </div>
+        </section>
+
+        <section class="about-section card section-block" id="about">
+          <div class="section-heading"><div><p class="eyebrow">Model details</p><h2>Algorithm & simulation behavior</h2></div><span class="virtual-stamp">SOFTWARE MODEL</span></div>
+          <div class="about-grid">
+            <article><h3>How the software model works</h3><p>One deterministic engine generates the scenario inputs, expected temperature, thermally lagged actual temperature, residual, healthy reference baseline, Z-score and alert state. In the main demonstration, operation is normal until a synthetic switchboard joint fault at T+02:00; the warning starts immediately, then a persistent alert follows at T+02:07 if residual Z stays above 3 for seven virtual minutes. Dashboard, indicators, graphs, event markers and OLED all use the same engine state.</p><div class="formula">T<sub>expected</sub> = T<sub>ambient</sub> + 0.055 × I²<br />Residual = T<sub>actual</sub> − T<sub>expected</sub><br />Fault warning = at T+02:00 · persistent alert = T+02:07<br /><small>This is an illustrative software sequence, not a real fault or alarm. The 65°C value is a project comparison threshold, not a universal electrical-safety limit. The weighted score is secondary and does not trigger alerts.</small></div><div class="formula">Secondary score = 100 × (.10 load + .65 surface + .10 humidity + .15 model anomaly)<br /><small>Normalized features and weights are illustrative; the score is not a probability and is not calibrated or validated.</small></div></article>
+            <article><h3>Project status</h3><p>AGNITRA presents a deterministic, six-hour software scenario with synchronized dashboard readings, graphs, event markers and a device concept. All values and device responses are generated by the simulation.</p><p>The 65°C line is a project comparison value. The alert is a software rule, and the secondary score is illustrative rather than a probability.</p></article>
+            <article><h3>Research record</h3><p>The survey shown on this site is a draft questionnaire; no participants or household data are represented. Source links are provided so research claims can be checked against their original publications.</p></article>
+          </div>
+          <p class="global-disclaimer"><b>Safety note:</b> AGNITRA is a software simulation, not a safety product. For real electrical concerns, contact a qualified electrician or emergency services.</p>
+        </section>
+      </main>
+      <footer><b>AGNITRA</b> · 11-Layer Predictive Electrical Safety Digital Twin · Lightweight Three.js/WebGL project · All readings, outcomes and device behaviors are simulated.</footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

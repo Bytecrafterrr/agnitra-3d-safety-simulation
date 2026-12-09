@@ -1,0 +1,20 @@
+{
+  "name": "agnitra-3d-safety-simulation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight Three.js concept demonstration for electrical-safety awareness.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --open",
+    "build": "vite build --config vite.portable.config.js && node scripts/build-portable.mjs",
+    "build:dev": "vite build",
+    "test": "node --test",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "^0.181.1"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
+  }
+}
